@@ -1,0 +1,35 @@
+# Reyhaneh Hosseininejad
+
+> PhD candidate in Robotics at EPFL (VITA Lab, advisor Prof. Alexandre Alahi), with a thesis on 3D human motion for robotics. Works across computer vision, reinforcement learning in physics simulation, and world models. Expected to graduate in 2027 (month flexible). Open to research internships from early 2027 and to full-time Research Scientist / Research Engineer roles.
+
+Base URL: https://rhnejad.github.io/
+
+Key facts:
+
+- Publications: MotionMap (CVPR 2025) and HHI-Assist (RA-L 2025, presented at ICRA), both with equal contribution.
+- Current work: physics-informed generation and physics-based evaluation of two-person motion; reinforcement learning motion-tracking policies in simulation (ProtoMotions on Newton / NVIDIA Warp, PHC on Isaac Gym); an action-conditioned driving world model for closed-loop testing of driving policies, which turns Newton simulations into realistic video with LTX-2; a virtual-patient model of spinal cord injury with the NeuroRestore lab (MyoSuite on MuJoCo).
+- Before the PhD: reinforcement learning walking policies for the Surena IV humanoid in simulation (MSc thesis), and an EMG-controlled 6-DoF robotic prosthetic hand (BSc project).
+- Tools: PyTorch, diffusion models, video generation, LLM fine-tuning (full-parameter and LoRA), multi-GPU training; Newton, NVIDIA Warp, Isaac Gym, MuJoCo, MyoSuite, PyBullet; Python, C++; Docker, HPC clusters (CSCS, EPFL).
+- Contact: reyhaneh.hosseininejad@epfl.ch or hosseininezhad.r@gmail.com.
+
+## Pages
+
+- [CV](cv.md): Full CV in Markdown: experience, publications, education, teaching, and skills.
+- [CV (PDF)](assets/CV.pdf): Two-page CV.
+- [Home page](index.html): Research summary and selected publications.
+- [Projects](projects.html): Ongoing work, papers, and earlier projects.
+- [Master's thesis](thesis.html): Reinforcement learning walking for the Surena IV humanoid in simulation.
+
+## Publications
+
+- [MotionMap: Representing Multimodality in Human Pose Forecasting](https://arxiv.org/abs/2412.18883): CVPR 2025, equal contribution. A heatmap representation that captures several plausible future poses with confidence and uncertainty. Code: https://github.com/vita-epfl/MotionMap
+- [HHI-Assist: A Dataset and Benchmark of Human–Human Interaction in Physical Assistance](https://arxiv.org/abs/2509.10096): RA-L 2025, presented at ICRA, equal contribution. A motion-capture dataset and benchmark of close-contact physical assistance between people, with a Transformer-based diffusion baseline.
+- [PoseDriver: A Unified Approach to Multi-Category Skeleton Detection for Autonomous Driving Assistance](https://arxiv.org/abs/2603.23215): Under review; co-author.
+- [Physics-Derived Plausibility Metrics for 3D Human–Human Motion Generation](projects.html#plausibility-metrics): In preparation.
+
+## Profiles
+
+- [Google Scholar](https://scholar.google.com/citations?user=06Jxtj8AAAAJ)
+- [GitHub](https://github.com/RHnejad)
+- [LinkedIn](https://www.linkedin.com/in/reyhaneh-hosseininejad-a2b54b138/)
+- [EPFL profile](https://people.epfl.ch/reyhaneh.hosseininejad)
