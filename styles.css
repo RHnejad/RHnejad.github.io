@@ -360,6 +360,18 @@
   }
   .chip.clay { color: var(--moss); border-color: var(--clay-deep); }
 
+  /* — Tools line under the topic chips — */
+  .tools-line {
+    margin: 16px 0 0;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .tools-line .tools-label {
+    margin-right: 10px;
+    font-weight: 500; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--moss);
+  }
+
   /* — Contact — */
   .contact-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 32px;
