@@ -95,11 +95,14 @@
 
         <article class="project">
           <div class="project-cover is-indigo">
+            <video class="project-img" src="assets/proj-worldmodel.mp4" poster="assets/proj-worldmodel.jpg"
+              autoplay muted loop playsinline preload="metadata"
+              aria-label="Side by side: a Newton simulation of one car crashing into another, and the same crash as realistic video generated with LTX-2"></video>
             <span class="badge">In progress · 2026</span>
           </div>
           <div class="project-body">
             <div class="project-meta">VITA Lab · EPFL</div>
-            <h3 class="project-title">Toward a Driving World Model</h3>
+            <h3 class="project-title">Physics-Grounded Driving World Model</h3>
             <p class="project-desc">
               Building an action-conditioned driving world model for closed-loop testing of driving policies,
               which turns multi-car Newton simulations into realistic video with LTX-2 (depth and motion-track conditioning).
@@ -110,6 +113,10 @@
               <span class="tag">LTX-2</span>
               <span class="tag">Newton</span>
             </div>
+            <p class="project-credit">
+              Left: Newton simulation. Right: video generated with LTX-2 from a NAVSIM / nuPlan frame,
+              <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.
+            </p>
           </div>
         </article>
 
@@ -377,6 +384,10 @@
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
+  // Respect "reduce motion": show the still poster instead of the looping clip.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("video[autoplay]").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
+  }
 </script>
 </body>
 </html>

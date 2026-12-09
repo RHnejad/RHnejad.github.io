@@ -570,12 +570,13 @@
 }
 
 /* Real figure as cover image */
-.project-cover img.project-img {
+.project-cover img.project-img,
+.project-cover video.project-img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   z-index: 0;
 }
 /* White-on-figure scrim so the badge + label stay readable over paper-coloured figures */
-.project-cover:has(img.project-img)::before {
+.project-cover:has(.project-img)::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg,
     rgba(20,9,12,0.55) 0%, rgba(20,9,12,0.12) 32%,
@@ -607,6 +608,12 @@
 .project-links a::after { content: " →"; }
 
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.project-credit {
+  margin: 4px 0 0;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.02em; line-height: 1.55;
+  color: var(--muted);
+}
+.project-credit a { color: inherit; }
 .project-tags .tag {
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--ink-soft); padding: 3px 8px;
