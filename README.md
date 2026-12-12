@@ -12,6 +12,7 @@ Live at: https://rhnejad.github.io
 - `beyond.html`: personal interests and non-work
 - `styles.css`: all styling
 - `assets/`: images, CV PDF, fonts, favicon
+- `assets/photos/`: Beyond page photos (1800px) and `thumb/` copies (720px wide). Strip GPS/EXIF before adding a photo.
 - `llms.txt`: short Markdown summary for AI agents ([llms.txt spec](https://llmstxt.org/))
 - `cv.md`: Markdown copy of `cv.html` for AI agents. **Update it whenever `cv.html` changes.**
 - `.nojekyll`: serves files as-is, so `cv.md` is not turned into a second `cv.html`

@@ -349,6 +349,42 @@
     font-style: italic;
   }
 
+  /* — Beyond the lab: photographs (justified rows, read left to right + dialog viewer) —
+     Each figure sets --ar (width / height). Width grows with --ar, so every photo in a row has the same height. */
+  .photo-grid { display: flex; flex-wrap: wrap; gap: 14px 12px; }
+  .photo {
+    margin: 0; min-width: 0;
+    flex: var(--ar, 1) 1 calc(var(--ar, 1) * 240px);
+    max-width: calc(var(--ar, 1) * 260px); /* caps row height, so a short last row matches the full rows above */
+  }
+  .photo-link {
+    display: block; border-bottom: none; overflow: hidden;
+    border-radius: 3px; background: var(--paper-2); cursor: zoom-in;
+  }
+  /* border/background reset: the global "figure img" rule (for paper figures) adds a 1px frame */
+  .photo-link img { display: block; width: 100%; height: auto; border: 0; background: none; transition: transform .4s ease; }
+  .photo-link:hover img { transform: scale(1.02); }
+  .photo figcaption {
+    margin-top: 6px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .lightbox {
+    padding: 0; border: 0; background: transparent;
+    max-width: 94vw; max-height: 94vh; overflow: visible; cursor: zoom-out;
+  }
+  .lightbox::backdrop { background: rgba(12, 9, 12, 0.9); }
+  .lightbox img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 86vh; margin: 0 auto; }
+  .lightbox-caption {
+    margin: 10px 0 0; text-align: center;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: #e9e2dc;
+  }
+  .lightbox-close {
+    position: fixed; top: 12px; right: 16px;
+    background: none; border: 0; color: #f3ece8; font-size: 30px; line-height: 1; cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) { .photo-link img { transition: none; } }
+
   .interests {
     display: flex; flex-wrap: wrap; gap: 10px;
     margin-top: 28px;
@@ -408,6 +444,8 @@
     .row { grid-template-columns: 1fr; gap: 4px; }
     .row .when { padding-top: 0; }
     .gallery { grid-template-columns: repeat(2, 1fr); }
+    .photo-grid { gap: 10px 8px; }
+    .photo { flex-basis: calc(var(--ar, 1) * 140px); }
     .contact-grid { grid-template-columns: 1fr; }
     .nav-links { gap: 7px; font-size: 9.5px; }
     .theme-toggle { width: 28px; height: 28px; font-size: 16px; }

@@ -73,6 +73,85 @@
     </div>
   </section>
 
+  <!-- ============ PHOTOGRAPHS ============ -->
+  <!-- Add a photo: put a 1800px JPEG in assets/photos/ and a 720px-wide copy in assets/photos/thumb/
+       (both without GPS metadata), then copy one <figure> below. Set --ar to the photo's exact width / height, and width/height to the thumb's pixel size. -->
+  <section>
+    <h2 class="section-title">Photographs</h2>
+
+    <div class="photo-grid">
+      <figure class="photo" style="--ar: 1.3333">
+        <a class="photo-link" href="assets/photos/alpine-lake-2025.jpg">
+          <img src="assets/photos/thumb/alpine-lake-2025.jpg" width="720" height="540" loading="lazy"
+            alt="Forest and cliffs reflected in a still mountain lake" />
+        </a>
+        <figcaption>Vaud Alps, Switzerland · 2025</figcaption>
+      </figure>
+      <figure class="photo" style="--ar: 0.7500">
+        <a class="photo-link" href="assets/photos/rome-villa-borghese-2025.jpg">
+          <img src="assets/photos/thumb/rome-villa-borghese-2025.jpg" width="720" height="960" loading="lazy"
+            alt="A lit lakeside temple at dusk, framed by pines and their reflection in the water" />
+        </a>
+        <figcaption>Rome, Italy · 2025</figcaption>
+      </figure>
+      <figure class="photo" style="--ar: 0.7500">
+        <a class="photo-link" href="assets/photos/frost-lake-2024.jpg">
+          <img src="assets/photos/thumb/frost-lake-2024.jpg" width="720" height="960" loading="lazy"
+            alt="Frost-covered trees around a lake on a misty winter morning" />
+        </a>
+        <figcaption>Canton Lucerne, Switzerland · 2024</figcaption>
+      </figure>
+      <figure class="photo" style="--ar: 0.7500">
+        <a class="photo-link" href="assets/photos/lauterbrunnen-train-2026.jpg">
+          <img src="assets/photos/thumb/lauterbrunnen-train-2026.jpg" width="720" height="960" loading="lazy"
+            alt="A lit mountain train crossing a bridge past wooden chalets on a snowy night" />
+        </a>
+        <figcaption>Lauterbrunnen, Switzerland · 2026</figcaption>
+      </figure>
+      <figure class="photo" style="--ar: 0.7500">
+        <a class="photo-link" href="assets/photos/pisa-2024.jpg">
+          <img src="assets/photos/thumb/pisa-2024.jpg" width="720" height="960" loading="lazy"
+            alt="Pisa Cathedral and the Leaning Tower seen through a gridded window" />
+        </a>
+        <figcaption>Pisa, Italy · 2024</figcaption>
+      </figure>
+      <figure class="photo" style="--ar: 0.7500">
+        <a class="photo-link" href="assets/photos/lucca-2024.jpg">
+          <img src="assets/photos/thumb/lucca-2024.jpg" width="720" height="960" loading="lazy"
+            alt="Guinigi Tower, with trees on its top, rising above the red roofs of Lucca" />
+        </a>
+        <figcaption>Lucca, Italy · 2024</figcaption>
+      </figure>
+      <figure class="photo" style="--ar: 1.3333">
+        <a class="photo-link" href="assets/photos/mallorca-underwater-2026.jpg">
+          <img src="assets/photos/thumb/mallorca-underwater-2026.jpg" width="720" height="540" loading="lazy"
+            alt="Fish swimming over rocks in clear turquoise water" />
+        </a>
+        <figcaption>Mallorca, Spain · 2026</figcaption>
+      </figure>
+      <figure class="photo" style="--ar: 0.7500">
+        <a class="photo-link" href="assets/photos/sea-of-fog-2025.jpg">
+          <img src="assets/photos/thumb/sea-of-fog-2025.jpg" width="720" height="960" loading="lazy"
+            alt="A ski slope above a sea of fog, with snowy peaks in the distance" />
+        </a>
+        <figcaption>Haute-Savoie, France · 2025</figcaption>
+      </figure>
+      <figure class="photo" style="--ar: 0.7061">
+        <a class="photo-link" href="assets/photos/frog-pond-2024.jpg">
+          <img src="assets/photos/thumb/frog-pond-2024.jpg" width="720" height="1020" loading="lazy"
+            alt="A frog floating among lily pads next to a small daisy, with trees reflected in the pond" />
+        </a>
+        <figcaption>2024</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="lightbox-close" type="button" aria-label="Close">×</button>
+    <img alt="" />
+    <p class="lightbox-caption"></p>
+  </dialog>
+
 
   <footer>
     <div class="row">
@@ -85,6 +164,25 @@
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Photo viewer: open the full-size photo in a dialog; click anywhere or press Esc to close.
+  (function () {
+    var box = document.getElementById("lightbox");
+    if (!box || !box.showModal) return; // no <dialog> support: links open the image directly
+    var img = box.querySelector("img"), cap = box.querySelector(".lightbox-caption");
+    document.querySelectorAll(".photo-link").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var thumb = a.querySelector("img"), fc = a.parentNode.querySelector("figcaption");
+        img.src = a.href;
+        img.alt = thumb.alt;
+        cap.textContent = fc ? fc.textContent : "";
+        box.showModal();
+      });
+    });
+    box.addEventListener("click", function () { box.close(); });
+    box.addEventListener("close", function () { img.removeAttribute("src"); });
+  })();
 </script>
 </body>
 </html>
